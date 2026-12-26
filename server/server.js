@@ -12,6 +12,10 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tasks', require('./routes/tasks'));
 
+const dist = require('path').join(__dirname, '../client/dist');
+app.use(express.static(dist));
+app.get(/^\/(?!api|uploads|ws).*/, (req, res) => res.sendFile(require('path').join(dist, 'index.html')));
+
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 app.use((err, req, res, next) => {
   const bad = ['ValidationError', 'CastError', 'MulterError'].includes(err.name);
